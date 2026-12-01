@@ -9,12 +9,12 @@ readme = "README.md"
 dynamic = ["version"]
 dependencies = [
     "paytmchecksum~=1.7.0",
-    "razorpay~=1.4.2",
+    "razorpay~=2.0.0",
     "stripe~=10.12.0",
     "braintree~=4.20.0",
     "pycryptodome>=3.18.0,<4.0.0",
     "gocardless-pro~=1.22.0",
-    "setuptools==80.9.0",
+    "setuptools==84.2.1",
 ]
 
 [build-system]
