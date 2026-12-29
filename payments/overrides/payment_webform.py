@@ -110,12 +110,14 @@ def accept(
 	files_to_delete: list[Any] = []
 
 	web_form_doc: PaymentWebForm = cast(PaymentWebForm, frappe.get_lazy_doc("Web Form", web_form))
+	web_form_doc.raise_if_unpublished()
 
 	if docname and not web_form_doc.allow_edit:
 		frappe.throw(frappe._("You are not allowed to update this Web Form Document"))
 
 	frappe.flags.in_web_form = True
-	doctype_name: str = str(data_dict.get("doctype", ""))
+	# Never the submitted doctype: guests post here and the insert ignores permissions.
+	doctype_name: str = str(web_form_doc.doc_type)
 	meta = frappe.get_meta(doctype_name)
 
 	doc: Document
